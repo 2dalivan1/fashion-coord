@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>패션 코디 게임</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main id="app">
+      <aside class="mission-panel">
+        <h2>Fashion Keyword</h2>
+        <p id="keyword" class="keyword"></p>
+        <ul id="requirements" class="requirements"></ul>
+        <button id="score-btn" class="btn primary" type="button">코디 평가하기</button>
+        <p id="result" class="result hidden"></p>
+        <button id="next-btn" class="btn" type="button">다음 미션</button>
+      </aside>
+
+      <section class="stage-panel">
+        <div id="model" class="model" aria-label="모델"></div>
+      </section>
+
+      <section class="rack-panel">
+        <nav id="slot-tabs" class="slot-tabs"></nav>
+        <div id="item-grid" class="item-grid"></div>
+        <p class="help">아이템을 누르면 입고, 같은 아이템을 다시 누르면 벗습니다.</p>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
