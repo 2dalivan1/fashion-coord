@@ -16,7 +16,7 @@ describe('scoreOutfit', () => {
       top: find('top-pink-knit'),
       bottom: find('bottom-white-pants'),
       outer: find('outer-gray-coat'),
-      shoes: find('shoes-black-boots'),
+      shoes: find('shoes-black-long-boots'),
       bag: find('bag-black-shoulder'),
     };
     const result = scoreOutfit(outfit, knitWhiteCoat);
@@ -46,5 +46,15 @@ describe('matches', () => {
   it('다른 칸의 아이템은 조건을 만족하지 않는다', () => {
     const knit = MISSIONS[0].requirements[0];
     expect(matches(knit, find('bottom-white-pants'))).toBe(false);
+  });
+});
+
+describe('MISSIONS', () => {
+  it('모든 미션 조건은 최소 하나의 아이템으로 달성할 수 있다', () => {
+    for (const mission of MISSIONS) {
+      for (const req of mission.requirements) {
+        expect(ITEMS.some((item) => matches(req, item)), `${mission.keyword} / ${req.label}`).toBe(true);
+      }
+    }
   });
 });
